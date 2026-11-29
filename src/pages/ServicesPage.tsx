@@ -25,6 +25,10 @@ import {
   Gift,
   Send,
   Code2,
+  Check,
+  Leaf,
+  Rocket,
+  Crown,
 } from 'lucide-react';
 import { ParticleField } from '../components/three/ParticleField';
 import { SplitReveal } from '../components/fx/SplitReveal';
@@ -80,6 +84,25 @@ const socialServices = [
   { icon: LineChart, title: 'Strategia & Report', description: 'Obiettivi chiari, analisi dei risultati e miglioramento continuo.' },
   { icon: Palette, title: 'Brand Identity', description: 'Logo, colori e stile che rendono il tuo brand riconoscibile.' },
   { icon: Users, title: 'Community', description: 'Rispondiamo, coinvolgiamo e facciamo crescere la tua community.' },
+];
+
+const packages = [
+  {
+    id: 'organic',
+    icon: Leaf,
+    name: 'Organic',
+    tagline: 'Crescita naturale e costante',
+    features: ['Contenuti illimitati', 'Strategia personalizzata', 'Crescita organica del profilo'],
+    highlight: false,
+  },
+  {
+    id: 'ultimate',
+    icon: Crown,
+    name: 'Ultimate',
+    tagline: 'Tutto Organic, con il turbo',
+    features: ['Tutto il pacchetto Organic', 'Contenuti illimitati', 'Strategia personalizzata', 'Boost: visibilità amplificata'],
+    highlight: true,
+  },
 ];
 
 const clients = [
@@ -336,6 +359,68 @@ export function ServicesPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* PACCHETTI SOCIAL */}
+          <section id="pacchetti" className="mb-24 md:mb-32 scroll-mt-28">
+            <div className="text-center mb-14">
+              <SectionBadge icon={Sparkles}>I nostri pacchetti</SectionBadge>
+              <SplitReveal
+                className="text-4xl md:text-6xl font-bold mb-5"
+                lines={[
+                  { text: 'Scegli il pacchetto', className: 'text-white' },
+                  { text: 'giusto per te', className: 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-fuchsia-400 to-cyan-400' },
+                ]}
+              />
+              <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                Due formule semplici per far crescere i tuoi social. Contenuti illimitati e una strategia costruita sulla tua attività, in entrambi.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {packages.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.6, delay: i * 0.12 }}
+                  className={`relative rounded-3xl ${p.highlight ? 'p-[1.5px] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-cyan-400 shadow-[0_0_60px_-15px_rgba(217,70,239,0.6)]' : 'p-px bg-white/10'}`}
+                >
+                  {p.highlight && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                      <Rocket className="w-3.5 h-3.5" /> Con Boost
+                    </div>
+                  )}
+                  <div className="h-full flex flex-col rounded-3xl bg-gray-900/95 backdrop-blur-xl p-8 md:p-10">
+                    <div className={`inline-flex self-start p-4 rounded-2xl mb-6 ${p.highlight ? 'bg-gradient-to-r from-pink-500 to-fuchsia-500' : 'bg-gradient-to-r from-emerald-400 to-teal-400'}`}>
+                      <p.icon className="w-7 h-7 text-white" />
+                    </div>
+                    <div className="text-sm uppercase tracking-[0.2em] text-gray-400 mb-1">Pacchetto</div>
+                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-2 !text-left">{p.name}</h3>
+                    <p className="text-gray-300 mb-8">{p.tagline}</p>
+                    <ul className="space-y-4 mb-10 flex-1">
+                      {p.features.map((f) => (
+                        <li key={f} className="flex items-start gap-3 text-gray-200">
+                          <span className={`shrink-0 mt-0.5 rounded-full p-1 ${p.highlight ? 'bg-fuchsia-500/20 text-fuchsia-300' : 'bg-emerald-400/20 text-emerald-300'}`}>
+                            <Check className="w-4 h-4" />
+                          </span>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Ciao! Vorrei informazioni sul pacchetto ${p.name}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold transition ${p.highlight ? 'bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white hover:opacity-90' : 'bg-white text-gray-900 hover:bg-cyan-100'}`}
+                    >
+                      Richiedi info <ArrowRight className="w-5 h-5" />
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </section>
 
