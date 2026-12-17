@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ClientsShowcase } from './ClientsShowcase';
 import { 
   TrendingUp, 
   Users, 
@@ -14,19 +15,6 @@ import {
   Star
 } from 'lucide-react';
 
-const clients = [
-  { name: 'Masseria Le Cantine', logo: '/images/clients/IMG_2793-a9325dff-0b61-4664-8686-de91173101f1.png' },
-  { name: 'Barber Class', logo: '/images/clients/IMG_3390-dca4c09d-76c7-48ee-a8db-a342908b24e5.png' },
-  { name: 'Tenuta Terra Tefra', logo: '/images/clients/E1B76A4F-162B-4745-B056-64C8801A6D9A-3c6d01f7-5ec8-4fb3-8c64-29a0f7f524b3.png' },
-  { name: 'Beverhouse', logo: '/images/clients/IMG_3907-62035144-bed8-4146-90e2-0b8189b0446a.png' },
-  { name: 'Nonna Elena', logo: '/images/clients/e5432cff2f036f642775930da5f16d32-1cdcd8d1-30e7-434c-b4ef-4fa98f334dd4.png' },
-  { name: 'Choza', logo: '/images/clients/IMG_3910-4d719762-b988-417d-8d22-1f668d0ba9b0.png' },
-  { name: 'La Rambla', logo: '/images/clients/IMG_4294-7e09a872-d2b6-4d44-ad73-d91a59c952a2.png' },
-  { name: 'Debicar', logo: '/images/clients/IMG_4468-4bf9b5e5-eda9-46fe-b162-22f159f67453.png' },
-  { name: 'Wave Events', logo: '/images/clients/wave-logo.png' },
-  { name: 'Bona Events', logo: '/images/clients/bonaevents-logo.png' },
-  { name: 'DIM', logo: '/images/clients/dim-logo.svg' },
-];
 
 const results = [
   {
@@ -110,100 +98,9 @@ export function SocialMediaSection() {
           </p>
         </motion.div>
 
-        {/* Loghi Clienti - Griglia 3D Animata */}
-        <div className="mb-12 md:mb-20 relative overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mb-8 md:mb-12 text-center px-4"
-          >
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Hanno Scelto La Nostra Consulenza</h3>
-            <p className="text-base md:text-xl text-gray-300">I brand che hanno trasformato i loro social</p>
-          </motion.div>
-
-          {/* Scrolling Logos Banner - PRIMA */}
-          <div className="relative overflow-hidden py-6 md:py-8 rounded-2xl md:rounded-3xl bg-gradient-to-r from-gray-900 via-cyan-900/5 to-gray-900 mb-8 md:mb-12 mx-2 md:mx-0">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="mb-4 text-center px-4"
-            >
-              <p className="text-xs md:text-sm text-cyan-400 font-semibold uppercase tracking-wider">Scorri per vedere tutti i brand</p>
-            </motion.div>
-            
-            <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-gray-900 via-gray-900/90 to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-gray-900 via-gray-900/90 to-transparent z-10 pointer-events-none" />
-            
-            <div 
-              className="flex gap-4 md:gap-6"
-              style={{
-                animation: 'scroll-logos 60s linear infinite',
-                width: 'max-content',
-                willChange: 'transform'
-              }}
-            >
-              {[...clients, ...clients, ...clients].map((client, index) => (
-                <div
-                  key={`${client.name}-${index}`}
-                  className="flex-shrink-0 w-32 h-20 md:w-40 md:h-24 flex items-center justify-center relative group cursor-pointer hover:scale-105 md:hover:scale-110 transition-transform duration-300"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-teal-400 blur-lg md:blur-xl opacity-0 group-hover:opacity-40 md:group-hover:opacity-50 transition-opacity duration-300" />
-                  <div className="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg md:rounded-xl p-3 md:p-4 w-full h-full flex items-center justify-center group-hover:border-cyan-400/50 transition-all group-hover:bg-white/10">
-                    <img 
-                      src={client.logo} 
-                      alt={client.name}
-                      className="max-w-full max-h-full object-contain transition-all duration-300"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Griglia Loghi 3D Animata - DOPO */}
-          <div className="relative p-4 md:p-8 rounded-2xl md:rounded-3xl bg-gradient-to-br from-cyan-900/10 to-teal-900/10 border border-cyan-500/20 mx-2 md:mx-0">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/5 to-teal-400/5 blur-3xl" />
-            
-            <div className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
-              {clients.map((client, index) => (
-                <motion.div
-                  key={client.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ 
-                    delay: index * 0.08,
-                    type: "spring",
-                    stiffness: 100
-                  }}
-                  whileHover={{ 
-                    scale: 1.05,
-                    y: -5
-                  }}
-                  className="relative group"
-                >
-                  <div className="absolute -inset-1 md:-inset-2 bg-gradient-to-r from-cyan-400 to-teal-400 blur-md md:blur-xl opacity-0 group-hover:opacity-50 md:group-hover:opacity-60 transition-all duration-500" />
-                  
-                  <div className="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-xl md:rounded-2xl p-4 md:p-6 h-24 md:h-32 flex items-center justify-center group-hover:border-cyan-400/50 transition-all duration-300 shadow-xl group-hover:shadow-cyan-400/30">
-                    <img 
-                      src={client.logo} 
-                      alt={client.name}
-                      className="max-w-full max-h-full object-contain transition-all duration-500 transform group-hover:scale-110"
-                    />
-                    
-                    <div className="absolute -bottom-2 md:-bottom-3 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 hidden md:block">
-                      <div className="bg-gradient-to-r from-cyan-400 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-lg">
-                        {client.name}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+        {/* Loghi Clienti */}
+        <div className="mb-16 md:mb-24">
+          <ClientsShowcase />
         </div>
 
         {/* Risultati */}

@@ -305,8 +305,8 @@ export function HoloGlobe() {
         eventSource={document.getElementById('root')!}
         eventPrefix="client"
       >
-        <color attach="background" args={['#0b1220']} />
-        <fog attach="fog" args={['#0b1220', 8, 30]} />
+        <color attach="background" args={['#06070a']} />
+        <fog attach="fog" args={['#06070a', 8, 30]} />
         <Suspense fallback={null}>
           <GlobeRig mobile={mobile} />
           <Stars radius={60} depth={40} count={mobile ? 1200 : 3000} factor={3} saturation={0} fade speed={0.6} />

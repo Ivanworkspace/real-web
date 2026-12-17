@@ -16,6 +16,7 @@ import {
   Lightbulb,
   Rocket
 } from 'lucide-react';
+import { Seo } from '../components/Seo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -164,6 +165,7 @@ export function AboutNew() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-cyan-900/20 to-gray-900 relative overflow-hidden">
+      <Seo title="Chi siamo · FutureCraft, agenzia di comunicazione e social media" description="Il team FutureCraft: strategia, video, shooting e sviluppo per le aziende della provincia di Caserta e della Campania." path="/about" />
       {/* Background 3D */}
       <ParticleField />
 

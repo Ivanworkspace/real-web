@@ -13,6 +13,7 @@ import {
   Sparkles,
   Facebook
 } from 'lucide-react';
+import { Seo } from '../components/Seo';
 
 const socialLinks = [
   {
@@ -77,6 +78,7 @@ const contactInfo = [
 export function ContactPageNew() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-cyan-900/20 to-gray-900 relative overflow-hidden">
+      <Seo title="Contatti · FutureCraft | WhatsApp, email e Instagram" description="Scrivici su WhatsApp o via email: primo incontro gratuito nella tua attività. FutureCraft." path="/contact" />
       {/* Background 3D */}
       <ParticleField />
 

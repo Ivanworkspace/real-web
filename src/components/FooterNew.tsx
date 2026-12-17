@@ -16,10 +16,11 @@ export function FooterNew() {
 
   const footerLinks = {
     services: [
-      { name: 'Soluzioni Web', path: '/servizi#web' },
-      { name: 'Social & Marketing', path: '/servizi#social' },
-      { name: 'Consulenza Gratuita', path: '/servizi#preventivo' },
-      { name: 'Richiedi Preventivo', path: '/servizi#preventivo' }
+      { name: 'Management', path: '/servizi#management' },
+      { name: 'Consulenza', path: '/servizi#consulenza' },
+      { name: 'Comparse e frontman', path: '/servizi#comparse' },
+      { name: 'Sviluppo e programmazione', path: '/servizi#sviluppo' },
+      { name: 'Servizi singoli', path: '/servizi#singoli' }
     ],
     company: [
       { name: 'Chi Siamo', path: '/about' },

@@ -6,8 +6,10 @@ export default {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       colors: {
+        gray: { 800: '#111318', 900: '#06070a' },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

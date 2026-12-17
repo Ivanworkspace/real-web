@@ -1,190 +1,107 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
+const navItems = [
+  { name: 'Home', path: '/' },
+  { name: 'Servizi', path: '/servizi' },
+  { name: 'Chi siamo', path: '/about' },
+  { name: 'Contatti', path: '/contact' },
+];
+
+/** Barra di navigazione a pillola in vetro liquido, sospesa sopra la pagina */
 export function NavbarNew() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Chi Siamo', path: '/about' },
-    { name: 'Servizi', path: '/servizi' },
-    { name: 'Contatti', path: '/contact' }
-  ];
+  useEffect(() => setOpen(false), [location.pathname]);
 
-  const isActive = (path: string) => {
-    if (path === '/') {
-      return location.pathname === '/';
-    }
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path));
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed w-full z-fixed-nav transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-gray-900/95 backdrop-blur-xl border-b border-white/10 py-3 md:py-4' 
-          : 'bg-transparent py-4 md:py-6'
-      }`}
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+      className="fixed top-0 inset-x-0 z-fixed-nav px-3 md:px-6 pt-3 md:pt-4"
     >
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <motion.div
-              whileHover={{ rotate: 360, scale: 1.1 }}
-              transition={{ duration: 0.5 }}
-              className="relative"
-            >
-              <img 
-                src="/images/favicon.png" 
-                alt="Future Craft Logo" 
-                className="w-10 h-10 object-contain"
-              />
-              <motion.div
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                  opacity: [0.5, 1, 0.5] 
-                }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute inset-0 bg-cyan-400 blur-xl opacity-0 group-hover:opacity-50"
-              />
-            </motion.div>
-            <div>
-              <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
-                Future Craft
-              </span>
-              <div className="flex items-center gap-1 -mt-1">
-                <Sparkles className="w-3 h-3 text-yellow-400" />
-                <span className="text-xs text-gray-400">Digital Agency</span>
-              </div>
-            </div>
-          </Link>
+      <nav
+        aria-label="Menu principale"
+        className={`glass mx-auto max-w-6xl rounded-full flex items-center justify-between pl-3 pr-2 py-2 transition-all duration-500 ${
+          scrolled ? 'glass-strong' : ''
+        }`}
+      >
+        <Link to="/" className="flex items-center gap-2.5 pl-1" aria-label="FutureCraft, home">
+          <img src="/images/favicon.png" alt="" className="w-8 h-8 object-contain" />
+          <span className="font-display text-[17px] font-semibold text-white tracking-tight">FutureCraft</span>
+        </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className="relative group"
-              >
-                <span className={`${
-                  isActive(item.path)
-                    ? 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400 font-semibold'
-                    : 'text-gray-300 hover:text-white'
-                } transition-all duration-300`}>
-                  {item.name}
-                </span>
-                
-                {/* Underline animato */}
-                {isActive(item.path) && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-teal-400"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+        <div className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => {
+            const on = isActive(item.path);
+            return (
+              <Link key={item.path} to={item.path} className="relative px-4 py-2 text-sm">
+                {on && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white/10 border border-white/15"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
-                
-                {/* Hover effect */}
-                {!isActive(item.path) && (
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-teal-400 group-hover:w-full transition-all duration-300" />
-                )}
+                <span className={`relative ${on ? 'text-white' : 'text-white/65 hover:text-white'} transition-colors`}>{item.name}</span>
               </Link>
-            ))}
-
-            {/* CTA Button */}
-            <Link to="/contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group"
-              >
-                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-300" />
-                <div className="relative px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-full text-white font-semibold">
-                  Inizia Progetto
-                </div>
-              </motion.button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-white/10 backdrop-blur-xl border border-white/20"
-          >
-            {isMobileMenuOpen ? (
-              <X className="text-white w-6 h-6" />
-            ) : (
-              <Menu className="text-white w-6 h-6" />
-            )}
-          </motion.button>
+            );
+          })}
         </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="mt-6 space-y-1 bg-gray-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-4">
-                {navItems.map((item, index) => (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Link
-                      to={item.path}
-                      className={`block px-4 py-3 rounded-xl transition-all ${
-                        isActive(item.path)
-                          ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-white font-semibold'
-                          : 'text-gray-300 hover:bg-white/10'
-                      }`}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  </motion.div>
-                ))}
-                
-                {/* Mobile CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="pt-4 border-t border-white/10"
-                >
-                  <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                    <button className="w-full px-6 py-3 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-xl text-white font-semibold">
-                      Inizia Progetto
-                    </button>
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+        <div className="flex items-center gap-2">
+          <Link to="/contact" className="hidden sm:inline-flex btn-light !py-2.5 !px-5 text-sm group">
+            Avvia il tuo progetto <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="md:hidden w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15"
+            aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+            aria-expanded={open}
+          >
+            {open ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden glass glass-strong mx-auto max-w-6xl mt-2 rounded-[28px] p-3"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`block px-5 py-3.5 rounded-2xl text-lg ${isActive(item.path) ? 'bg-white/10 text-white' : 'text-white/75'}`}
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link to="/contact" className="btn-light w-full justify-center mt-2">
+              Avvia il tuo progetto
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }
