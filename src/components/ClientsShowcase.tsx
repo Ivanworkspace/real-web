@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { clients, clientCategories, Client } from '../data/clients';
+import { clients, Client } from '../data/clients';
 
 /* Tessera quadrata col logo sul colore del brand */
 function LogoTile({ client, className = '' }: { client: Client; className?: string }) {
@@ -113,15 +113,11 @@ export function ClientsShowcase({
   subtitle?: string;
   showGrid?: boolean;
 }) {
-  const [filter, setFilter] = useState<(typeof clientCategories)[number]>('Tutti');
   const half = Math.ceil(clients.length / 2);
   const rowA = clients.slice(0, half);
   const rowB = clients.slice(half);
 
-  const visible = useMemo(
-    () => (filter === 'Tutti' ? clients : clients.filter((c) => c.category === filter)),
-    [filter]
-  );
+  const visible = clients;
 
   return (
     <div className="relative">
@@ -153,34 +149,6 @@ export function ClientsShowcase({
 
       {showGrid && (
         <div className="mt-12 md:mt-16">
-          {/* Filtri */}
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 px-2">
-            {clientCategories.map((cat) => {
-              const active = cat === filter;
-              const count = cat === 'Tutti' ? clients.length : clients.filter((c) => c.category === cat).length;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setFilter(cat)}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                    active ? 'text-gray-900' : 'glass text-white/75 hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="cs-filter"
-                      className="absolute inset-0 rounded-full bg-white"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">
-                    {cat} <span className={active ? 'text-gray-500' : 'text-white/40'}>{count}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* Muro dei loghi */}
           <motion.div layout className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 md:gap-4">
             <AnimatePresence mode="popLayout">

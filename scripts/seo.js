@@ -7,6 +7,7 @@ const SITE = process.env.SITE_URL || 'https://www.futurecraft.info';
 const pages = [
   { loc: '/', priority: '1.0' },
   { loc: '/servizi', priority: '0.9' },
+  ...['management', 'consulenza', 'shooting', 'comparse', 'social-media', 'brand-identity', 'sviluppo', 'presenza-online', 'tour-virtuali', 'contenuti-ai'].map((s) => ({ loc: `/servizi/${s}`, priority: '0.8' })),
   { loc: '/about', priority: '0.7' },
   { loc: '/contact', priority: '0.8' },
 ];

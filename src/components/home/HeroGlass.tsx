@@ -14,9 +14,9 @@ export function HeroGlass() {
   const lift = useTransform(scrollY, [0, 500], [0, 120]);
 
   const stats = [
-    { value: '3,1 Mln', label: 'visualizzazioni sul reel più visto' },
-    { value: `${clients.length}+`, label: 'aziende seguite in Campania' },
-    { value: '6', label: 'clienti oltre 100.000 su un video' },
+    { value: `${clients.length}+`, label: 'aziende che crescono con noi' },
+    { value: '9', label: 'ambiti seguiti da un solo team' },
+    { value: '1', label: 'referente per tutto' },
   ];
 
   return (
@@ -48,7 +48,7 @@ export function HeroGlass() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Comunicazione e marketing per aziende
+              Strategia · Immagine · Tecnologia · Comunicazione
             </Glass>
           </motion.div>
 
@@ -58,9 +58,9 @@ export function HeroGlass() {
             transition={{ duration: 1, delay: 0.15, ease }}
             className="mt-7 text-[12.5vw] sm:text-7xl lg:text-[6.6rem] font-semibold text-white leading-[0.92] tracking-tight lg:!text-left"
           >
-            Fatti scegliere.
+            Costruiamo il futuro
             <span className="block font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-teal-200 pb-2">
-              Non solo vedere.
+              della tua azienda.
             </span>
           </motion.h1>
 
@@ -70,8 +70,8 @@ export function HeroGlass() {
             transition={{ duration: 0.8, delay: 0.45, ease }}
             className="mt-5 text-base md:text-xl text-white/65 max-w-xl mx-auto lg:mx-0 leading-relaxed"
           >
-            Il reparto comunicazione della tua azienda: strategia, video, shooting, social, siti e presenza online.
-            Un solo team, risultati che puoi controllare.
+            Strategia, immagine, siti e app, presenza online, contenuti e social: tutto quello che serve alla tua
+            azienda per crescere, progettato e realizzato da un unico team.
           </motion.p>
 
           <motion.div
@@ -80,12 +80,12 @@ export function HeroGlass() {
             transition={{ duration: 0.8, delay: 0.6, ease }}
             className="mt-8 flex flex-row flex-wrap gap-3 justify-center lg:justify-start items-center"
           >
-            <Link to="/servizi#management" className="btn-light group">
-              Management
+            <a href="#servizi" className="btn-light group">
+              Cosa facciamo
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Glass as={Link} to="/servizi#consulenza" className="btn-glass">
-              Consulenza
+            </a>
+            <Glass as={Link} to="/contact" className="btn-glass">
+              Parliamone
             </Glass>
             <a href="#risultati" className="hidden sm:inline-flex items-center gap-2 px-4 py-3 text-white/70 hover:text-white transition-colors text-sm">
               <Play className="w-4 h-4" /> Guarda i risultati

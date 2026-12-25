@@ -1,24 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Camera,
-  Clapperboard,
-  Code2,
-  Globe2,
-  Instagram,
-  MapPin,
-  MessageCircle,
-  Palette,
-  Rotate3d,
-  Sparkles,
-  UserRound,
-  Users,
-  Video,
-} from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
 import { Aurora, Eyebrow, Glass, SectionHead } from '../glass/Glass';
+import { ServiceButtons } from '../ServiceBlocks';
 import { results, resultsNote } from '../../data/results';
 
 const WHATSAPP = 'https://wa.me/393791408773';
@@ -40,7 +25,7 @@ function ScrollLine({ text, i, total, progress }: { text: string; i: number; tot
 export function Manifesto() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 45%'] });
-  const lines = ['Postare ogni tanto non è marketing.', 'Un bel video da solo non basta.', 'Serve un sistema che porti clienti.'];
+  const lines = ['Un’azienda non cresce con un post.', 'Né con un sito, da solo.', 'Cresce quando ogni parte lavora insieme.'];
   return (
     <section ref={ref} className="relative py-28 md:py-44 px-5">
       <div className="max-w-5xl mx-auto">
@@ -57,9 +42,9 @@ export function Manifesto() {
           transition={{ duration: 0.8, ease }}
           className="mt-12 max-w-2xl text-lg md:text-xl text-white/60 leading-relaxed"
         >
-          FutureCraft lavora come il reparto comunicazione interno della tua azienda: un referente, un piano chiaro,
-          contenuti girati da noi e numeri che controlli ogni mese. Partiamo da cosa vende la tua attività, non da cosa
-          va di moda.
+          FutureCraft progetta il futuro della tua azienda e lo realizza: strategia, immagine, tecnologia,
+          presenza online e comunicazione, curate da un solo team che conosce la tua attività. Un referente,
+          un piano chiaro, nessun pezzo lasciato al caso.
         </motion.p>
       </div>
     </section>
@@ -67,126 +52,14 @@ export function Manifesto() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Cosa facciamo: griglia "bento" in vetro                             */
+/* Servizi: solo pulsanti, i dettagli stanno nella pagina di ognuno    */
 /* ------------------------------------------------------------------ */
-const services = [
-  { icon: Instagram, title: 'Social media management', text: 'Instagram, TikTok e Facebook: piano, pubblicazione, risposte e report.', span: 'md:col-span-2', tags: ['Strategia', 'Piano editoriale', 'Report'] },
-  { icon: Video, title: 'Video e reel', text: 'Idea, riprese, montaggio, sottotitoli e musica. I format che fanno numeri.', span: '' },
-  { icon: Camera, title: 'Shooting foto e video', text: 'Giornate di produzione in sede: prodotti, piatti, capi, ambienti.', span: '' },
-  { icon: Users, title: 'Comparse e frontman', text: 'Per chi non vuole metterci la faccia: le persone nei video le mettiamo noi.', span: 'md:col-span-2', tags: ['Comparse', 'Frontman', 'Casting'] },
-  { icon: Globe2, title: 'Presenza online', text: 'Google Business, recensioni, mappe e profili sempre in ordine.', span: '' },
-  { icon: Code2, title: 'Sviluppo e programmazione', text: 'Siti, e-commerce, app, totem e gestionali su misura.', span: '' },
-  { icon: Rotate3d, title: 'Tour virtuali', text: 'La tua attività a 360°, visitabile dal telefono.', span: '' },
-  { icon: Palette, title: 'Brand identity', text: 'Logo, menù, locandine e grafiche per gli schermi del locale.', span: 'md:col-span-2 lg:col-span-1' },
-  { icon: Sparkles, title: 'Contenuti con AI', text: 'Capi su modella, voci fuori campo e idee in più. Ogni contenuto passa da una persona.', span: 'md:col-span-2' },
-];
-
-export function ServicesBento() {
+export function ServicesGrid() {
   return (
-    <section className="relative py-24 md:py-32 px-5">
+    <section id="servizi" className="relative py-24 md:py-32 px-5 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
-        <SectionHead
-          eyebrow="Cosa facciamo"
-          title="Il tuo reparto comunicazione,"
-          accent="già pronto."
-          subtitle="Strategia, produzione e pubblicazione gestite dallo stesso team. Prendi tutto in abbonamento o solo il servizio che ti serve."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease }}
-              className={s.span}
-            >
-              <Glass className="h-full rounded-[26px] p-6 md:p-7 flex flex-col">
-                <div className="glass w-12 h-12 rounded-2xl flex items-center justify-center text-cyan-200">
-                  <s.icon className="w-5 h-5" />
-                </div>
-                <h3 className="mt-6 text-xl font-semibold text-white !text-left">{s.title}</h3>
-                <p className="mt-2 text-white/55 leading-relaxed text-[15px]">{s.text}</p>
-                {s.tags && (
-                  <div className="mt-auto pt-6 flex flex-wrap gap-2">
-                    {s.tags.map((t) => (
-                      <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/70">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </Glass>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Comparse, frontman e shooting                                       */
-/* ------------------------------------------------------------------ */
-export function FaceSection() {
-  const cards = [
-    {
-      icon: Users,
-      kicker: 'Servizio singolo',
-      title: 'Solo comparse',
-      text: 'Clienti al tavolo, amici che brindano, mani che entrano in scena: riempiamo i tuoi video di persone vere, scelte per il tuo pubblico.',
-    },
-    {
-      icon: UserRound,
-      kicker: 'Il volto del brand',
-      title: 'Frontman dedicato',
-      text: 'Una persona che parla al posto tuo: presenta i prodotti, racconta il locale, lancia le offerte. Sempre la stessa, così il pubblico la riconosce.',
-    },
-    {
-      icon: Clapperboard,
-      kicker: 'Produzione',
-      title: 'Shooting foto e video',
-      text: 'Una giornata in sede con attrezzatura professionale. Esci con il materiale per mesi di social, il sito e la stampa.',
-    },
-  ];
-  return (
-    <section id="comparse" className="relative py-24 md:py-36 px-5 overflow-hidden scroll-mt-24">
-      <Aurora className="opacity-60" />
-      <div className="relative max-w-6xl mx-auto">
-        <SectionHead
-          eyebrow="Comparse · Frontman · Shooting"
-          title="Non vuoi metterci la faccia?"
-          accent="Ci pensiamo noi."
-          subtitle="Tanti imprenditori non amano parlare davanti alla telecamera. Nessun problema: abbiamo le persone giuste per i tuoi video. Puoi prenderle anche da sole, senza abbonamento."
-        />
-        <div className="grid md:grid-cols-3 gap-4">
-          {cards.map((c, i) => (
-            <motion.div
-              key={c.title}
-              initial={{ opacity: 0, y: 40, rotateX: 8 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease }}
-              className="[perspective:1000px]"
-            >
-              <Glass strong className="h-full rounded-[30px] p-7 md:p-8">
-                <div className="flex items-center justify-between">
-                  <div className="glass w-14 h-14 rounded-full flex items-center justify-center text-white">
-                    <c.icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">{c.kicker}</span>
-                </div>
-                <h3 className="mt-10 text-2xl md:text-3xl font-semibold text-white !text-left">{c.title}</h3>
-                <p className="mt-3 text-white/60 leading-relaxed">{c.text}</p>
-              </Glass>
-            </motion.div>
-          ))}
-        </div>
-        <div className="mt-10 flex justify-center">
-          <Link to="/servizi#singoli" className="btn-light group">
-            Vedi i servizi singoli <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+        <SectionHead eyebrow="Cosa facciamo" title="Di cosa" accent="hai bisogno?" subtitle="Scegli il servizio e scopri come lavoriamo." />
+        <ServiceButtons />
       </div>
     </section>
   );
@@ -196,12 +69,12 @@ export function FaceSection() {
 /* Il metodo: sei fasi su un anello, che girano da sole                */
 /* ------------------------------------------------------------------ */
 const steps = [
-  { t: 'Ascoltiamo', d: 'Veniamo nella tua attività: obiettivi, clienti, cosa vendi davvero.' },
-  { t: 'Progettiamo', d: 'Strategia, format e calendario dei contenuti, nero su bianco.' },
-  { t: 'Giriamo', d: 'Shooting e riprese in sede, con comparse o frontman se servono.' },
-  { t: 'Montiamo', d: 'Montaggio, sottotitoli, musica, grafiche: pronti per ogni canale.' },
-  { t: 'Pubblichiamo', d: 'Agli orari giusti, rispondendo a commenti e messaggi.' },
-  { t: 'Misuriamo', d: 'Numeri chiari ogni mese: teniamo ciò che funziona, cambiamo il resto.' },
+  { t: 'Ascoltiamo', d: 'Veniamo nella tua azienda: chi siete, dove volete arrivare, cosa vi frena.' },
+  { t: 'Analizziamo', d: 'Immagine, presenza online, strumenti e concorrenza: una fotografia chiara di oggi.' },
+  { t: 'Progettiamo', d: 'Il piano per il futuro dell’azienda, ambito per ambito, con priorità e tempi.' },
+  { t: 'Realizziamo', d: 'Brand, siti, app, contenuti, shooting: lo stesso team mette in pratica il piano.' },
+  { t: 'Lanciamo', d: 'Online, sui social e sul territorio, con un messaggio coerente ovunque.' },
+  { t: 'Miglioriamo', d: 'Misuriamo i risultati, teniamo ciò che funziona e alziamo l’asticella.' },
 ];
 
 export function Method() {
@@ -222,7 +95,7 @@ export function Method() {
             eyebrow="Il metodo"
             title="Un percorso che"
             accent="non si ferma."
-            subtitle="Sei fasi che si ripetono ogni mese. Ogni giro parte dai numeri del precedente e alza l'asticella."
+            subtitle="Sei fasi per accompagnare la tua azienda dal presente al futuro. Poi si riparte, ogni volta da un gradino più in alto."
           />
           <div className="space-y-2" onMouseLeave={() => setPaused(false)}>
             {steps.map((s, i) => (
@@ -318,10 +191,10 @@ export function Results() {
     <section id="risultati" className="relative py-24 md:py-32 px-5 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <SectionHead
-          eyebrow="I risultati"
+          eyebrow="Alcuni risultati"
           title="Numeri veri,"
-          accent="video veri."
-          subtitle="Non promettiamo percentuali inventate. Questi sono video che abbiamo prodotto per i nostri clienti: clicca e guardali."
+          accent="verificabili."
+          subtitle="Un esempio da uno dei nostri ambiti: i contenuti prodotti per i clienti. Niente percentuali inventate, ogni numero ha il link al video."
         />
 
         <div className="grid lg:grid-cols-3 gap-4">
@@ -406,7 +279,7 @@ export function FinalCta() {
             Parliamo della <span className="font-serif italic font-normal text-cyan-200">tua azienda.</span>
           </h2>
           <p className="mt-5 text-white/60 max-w-xl mx-auto text-lg">
-            Veniamo da te, guardiamo insieme cosa funziona e ti diciamo con chiarezza cosa faremmo e quanto costa.
+            Veniamo da te, guardiamo insieme dove può arrivare la tua azienda e ti diciamo con chiarezza cosa faremmo e quanto costa.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-light group">

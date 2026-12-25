@@ -1,287 +1,144 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ParticleField } from '../components/three/ParticleField';
-import { 
-  Instagram, 
-  Linkedin, 
-  MessageCircle, 
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  Sparkles,
-  Facebook
-} from 'lucide-react';
+import { ArrowUpRight, Clock, Facebook, FileText, Instagram, Linkedin, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Aurora, Eyebrow, Glass, SectionHead } from '../components/glass/Glass';
 import { Seo } from '../components/Seo';
 
-const socialLinks = [
-  {
-    name: 'Instagram',
-    icon: Instagram,
-    url: 'https://www.instagram.com/future_.craft',
-    gradient: 'from-cyan-400 via-teal-400 to-blue-400',
-    description: 'Seguici per contenuti esclusivi'
-  },
-  {
-    name: 'LinkedIn',
-    icon: Linkedin,
-    url: 'https://it.linkedin.com/in/ivan-santantonio-aa7416233',
-    gradient: 'from-blue-600 to-cyan-600',
-    description: 'Connettiti con noi professionalmente'
-  },
-  {
-    name: 'Facebook',
-    icon: Facebook,
-    url: 'https://www.facebook.com/share/1BGLoWPcDp/',
-    gradient: 'from-blue-500 to-indigo-600',
-    description: 'Seguici sulla nostra pagina'
-  },
-  {
-    name: 'WhatsApp',
-    icon: MessageCircle,
-    url: 'https://wa.me/393791408773',
-    gradient: 'from-green-500 to-emerald-600',
-    description: 'Scrivici direttamente'
-  }
+const ease = [0.2, 0.8, 0.2, 1] as const;
+const WHATSAPP = 'https://wa.me/393791408773';
+export const PARTITA_IVA = '04873480612';
+
+const channels = [
+  { icon: MessageCircle, label: 'WhatsApp', value: '+39 379 140 8773', note: 'Il modo più veloce per parlarci', href: WHATSAPP },
+  { icon: Phone, label: 'Telefono', value: '+39 379 140 8773', note: 'Chiamaci negli orari indicati', href: 'tel:+393791408773' },
+  { icon: Instagram, label: 'Instagram', value: '@future_.craft', note: 'Lavori, dietro le quinte, novità', href: 'https://www.instagram.com/future_.craft' },
+  { icon: Facebook, label: 'Facebook', value: 'FutureCraft', note: 'La nostra pagina', href: 'https://www.facebook.com/share/1BGLoWPcDp/' },
+  { icon: Linkedin, label: 'LinkedIn', value: 'Ivan Santantonio', note: 'Per collaborazioni professionali', href: 'https://it.linkedin.com/in/ivan-santantonio-aa7416233' },
 ];
 
-const contactInfo = [
-  {
-    icon: Mail,
-    title: 'Email',
-    value: 'info@futurecraft.com',
-    link: 'mailto:info@futurecraft.com',
-    gradient: 'from-cyan-400 to-teal-400'
-  },
-  {
-    icon: Phone,
-    title: 'Telefono',
-    value: '+39 379 140 8773',
-    link: 'https://wa.me/393791408773',
-    gradient: 'from-green-500 to-emerald-500'
-  },
-  {
-    icon: MapPin,
-    title: 'Posizione',
-    value: 'Italia',
-    gradient: 'from-cyan-500 to-blue-500'
-  },
-  {
-    icon: Clock,
-    title: 'Orari',
-    value: 'Lun-Ven 9:00-18:00',
-    gradient: 'from-orange-500 to-red-500'
-  }
+const details = [
+  { icon: MapPin, label: 'Dove lavoriamo', value: 'Campania e tutta Italia, anche da remoto' },
+  { icon: Clock, label: 'Orari', value: 'Lun–Ven 9:00–18:00 · Sab e Dom su appuntamento' },
+  { icon: FileText, label: 'Partita IVA', value: PARTITA_IVA },
+];
+
+const steps = [
+  { n: '01', t: 'Ci scrivi', d: 'Su WhatsApp o al telefono, ci racconti in due righe la tua azienda.' },
+  { n: '02', t: 'Ci incontriamo', d: 'Primo incontro gratuito, da te o in videochiamata.' },
+  { n: '03', t: 'Ti proponiamo un piano', d: 'Cosa faremmo, in che tempi e quanto costa. Chiaro, senza impegno.' },
 ];
 
 export function ContactPageNew() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-cyan-900/20 to-gray-900 relative overflow-hidden">
-      <Seo title="Contatti · FutureCraft | WhatsApp, email e Instagram" description="Scrivici su WhatsApp o via email: primo incontro gratuito nella tua attività. FutureCraft." path="/contact" />
-      {/* Background 3D */}
-      <ParticleField />
+    <div className="relative min-h-screen bg-gray-900 overflow-hidden">
+      <Seo
+        title="Contatti · FutureCraft | Parliamo del futuro della tua azienda"
+        description="Scrivici su WhatsApp o chiamaci: primo incontro gratuito, da te o in videochiamata. FutureCraft, P. IVA 04873480612."
+        path="/contact"
+      />
+      <Aurora />
 
-      {/* Overlay */}
-      <div className="fixed inset-0 bg-gradient-to-b from-gray-900/80 via-transparent to-gray-900/90 z-0" />
+      {/* Apertura */}
+      <section className="relative pt-36 md:pt-44 pb-16 px-5">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease }}
+          className="max-w-4xl mx-auto text-center"
+        >
+          <Eyebrow>Contatti</Eyebrow>
+          <h1 className="mt-6 text-5xl md:text-7xl font-semibold text-white leading-[1.02] text-balance">
+            Parliamo della <span className="font-serif italic font-normal text-cyan-200">tua azienda.</span>
+          </h1>
+          <p className="mt-6 text-lg text-white/60 max-w-2xl mx-auto leading-relaxed">
+            Raccontaci dove sei e dove vuoi arrivare. Il primo incontro è gratuito e senza impegno.
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-light">
+              <MessageCircle className="w-4 h-4" /> Scrivici su WhatsApp
+            </a>
+            <Glass as="a" href="tel:+393791408773" className="btn-glass">
+              <Phone className="w-4 h-4" /> Chiamaci
+            </Glass>
+          </div>
+        </motion.div>
+      </section>
 
-      {/* Contenuto */}
-      <div className="relative z-10 pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-20"
-          >
+      {/* Canali */}
+      <section className="relative pb-20 px-5">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {channels.map((c, i) => (
             <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-400/20 to-teal-400/20 backdrop-blur-xl border border-cyan-400/30 rounded-full px-6 py-3 mb-6"
+              key={c.label}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.06, ease }}
+              className={i === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}
             >
-              <Send className="w-5 h-5 text-cyan-400" />
-              <span className="text-cyan-300 font-semibold">Contattaci</span>
-            </motion.div>
-
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-white">
-                Parliamo del
-              </span>
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-400 to-blue-400">
-                Tuo Progetto
-              </span>
-            </h1>
-
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Siamo pronti ad ascoltare le tue idee e trasformarle in realtà digitale
-            </p>
-          </motion.div>
-
-          {/* Info Contatti */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-            {contactInfo.map((info, index) => (
-              <motion.div
-                key={info.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="relative group"
+              <Glass
+                as="a"
+                href={c.href}
+                target={c.href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                strong={i === 0}
+                className="group flex h-full items-start justify-between gap-4 rounded-3xl p-6"
               >
-                <div className={`absolute inset-0 bg-gradient-to-r ${info.gradient} blur-xl opacity-0 group-hover:opacity-50 transition-opacity`} />
-                <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center h-full">
-                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${info.gradient} mb-4`}>
-                    <info.icon className="w-6 h-6 text-white" />
+                <div className="flex items-start gap-4">
+                  <span className="glass flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+                    <c.icon className="h-5 w-5 text-cyan-200" />
+                  </span>
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-white/40">{c.label}</div>
+                    <div className="mt-1 text-lg font-semibold text-white">{c.value}</div>
+                    <div className="mt-1 text-sm text-white/50">{c.note}</div>
                   </div>
-                  <h3 className="text-gray-400 text-sm mb-2">{info.title}</h3>
-                  {info.link ? (
-                    <a 
-                      href={info.link}
-                      className="text-white font-semibold hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-cyan-400 hover:to-teal-400 transition-all"
-                    >
-                      {info.value}
-                    </a>
-                  ) : (
-                    <div className="text-white font-semibold">{info.value}</div>
-                  )}
                 </div>
-              </motion.div>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-white/30 transition group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Glass>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Come funziona il primo contatto */}
+      <section className="relative py-20 px-5">
+        <SectionHead eyebrow="Come iniziamo" title="Tre passi," accent="nessun impegno." />
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+          {steps.map((s, i) => (
+            <motion.div
+              key={s.n}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease }}
+            >
+              <Glass className="h-full rounded-3xl p-7">
+                <div className="font-serif italic text-4xl text-cyan-200/80">{s.n}</div>
+                <div className="mt-4 text-xl font-semibold text-white">{s.t}</div>
+                <p className="mt-2 text-white/55 leading-relaxed">{s.d}</p>
+              </Glass>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Dati */}
+      <section className="relative pt-10 pb-28 px-5">
+        <Glass strong hover={false} className="max-w-6xl mx-auto rounded-[32px] p-6 md:p-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-white/10">
+            {details.map((d) => (
+              <div key={d.label} className="flex items-start gap-4 md:px-8 first:md:pl-0">
+                <d.icon className="mt-1 h-5 w-5 shrink-0 text-cyan-200" />
+                <div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-white/40">{d.label}</div>
+                  <div className="mt-1 text-white">{d.value}</div>
+                </div>
+              </div>
             ))}
           </div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mb-20"
-          >
-            <h2 className="text-3xl font-bold text-center mb-4">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-200">
-                Seguici sui Social
-              </span>
-            </h2>
-            <p className="text-center text-gray-400 mb-12">
-              Resta aggiornato sui nostri progetti e contenuti esclusivi
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.5 + index * 0.1 }}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative group"
-                >
-                  <div className={`absolute inset-0 bg-gradient-to-r ${social.gradient} blur-xl opacity-0 group-hover:opacity-75 transition-opacity duration-300`} />
-                  <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex items-center justify-between overflow-hidden">
-                    {/* Decorazione sfondo */}
-                    <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${social.gradient} blur-3xl opacity-10 group-hover:opacity-20 transition-opacity`} />
-                    
-                    <div className="flex items-center gap-4 relative z-10">
-                      <div className={`p-3 rounded-xl bg-gradient-to-r ${social.gradient}`}>
-                        <social.icon className="w-8 h-8 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-white">{social.name}</h3>
-                        <p className="text-gray-400 text-sm">{social.description}</p>
-                      </div>
-                    </div>
-                    
-                    <motion.div
-                      animate={{ x: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                      className="relative z-10"
-                    >
-                      <Send className="w-6 h-6 text-gray-400 group-hover:text-white transition-colors" />
-                    </motion.div>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* CTA Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="text-center"
-          >
-            <div className="relative inline-block max-w-4xl">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-teal-400 blur-3xl opacity-30" />
-              <div className="relative bg-gradient-to-r from-cyan-400/10 to-teal-400/10 backdrop-blur-xl border border-white/20 rounded-3xl p-12">
-                <div className="flex items-center justify-center gap-2 mb-6">
-                  <Sparkles className="w-6 h-6 text-yellow-400 animate-pulse" />
-                  <h2 className="text-4xl font-bold text-white">Iniziamo Subito!</h2>
-                  <Sparkles className="w-6 h-6 text-yellow-400 animate-pulse" />
-                </div>
-                
-                <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-                  Che tu abbia bisogno di un sito web, una strategia social o una completa trasformazione digitale, 
-                  siamo qui per aiutarti a raggiungere i tuoi obiettivi.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.a
-                    href="https://wa.me/393791408773"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-2xl shadow-green-500/50 hover:shadow-green-500/70 transition-all duration-300"
-                  >
-                    <MessageCircle className="w-5 h-5" />
-                    Scrivici su WhatsApp
-                  </motion.a>
-
-                  <motion.a
-                    href="mailto:info@futurecraft.com"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl border-2 border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all duration-300"
-                  >
-                    <Mail className="w-5 h-5" />
-                    Inviaci una Email
-                  </motion.a>
-                </div>
-
-                <div className="mt-8 pt-8 border-t border-white/10">
-                  <p className="text-gray-400 text-sm">
-                    💬 Risposta garantita entro 24 ore • 🚀 Consulenza gratuita • 🎯 Zero impegno
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Orari Extra */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.1 }}
-            className="mt-12 text-center"
-          >
-            <div className="inline-block bg-gradient-to-r from-gray-800/50 to-gray-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-              <div className="flex items-center justify-center gap-3 mb-3">
-                <Clock className="w-5 h-5 text-cyan-400" />
-                <h3 className="text-lg font-semibold text-white">Orari di Disponibilità</h3>
-              </div>
-              <div className="text-gray-300">
-                <p>Lunedì - Venerdì: 9:00 - 18:00</p>
-                <p>Sabato - Domenica: Su appuntamento</p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+        </Glass>
+      </section>
     </div>
   );
 }

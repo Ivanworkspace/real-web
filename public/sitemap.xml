@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.futurecraft.info/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.futurecraft.info/servizi</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.futurecraft.info/about</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.futurecraft.info/contact</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/management</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/consulenza</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/shooting</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/comparse</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/social-media</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/brand-identity</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/sviluppo</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/presenza-online</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/tour-virtuali</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/servizi/contenuti-ai</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.futurecraft.info/about</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.futurecraft.info/contact</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
 </urlset>

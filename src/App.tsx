@@ -5,6 +5,8 @@ import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AboutNew } from './pages/AboutNew';
 import { ContactPageNew } from './pages/ContactPageNew';
+import { ComparsePage } from './pages/ComparsePage';
+import { ServicePage } from './pages/ServicePage';
 import { FooterNew } from './components/FooterNew';
 import { SmoothScroll } from './components/fx/SmoothScroll';
 import { CustomCursor } from './components/fx/CustomCursor';
@@ -22,6 +24,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutNew />} />
             <Route path="/servizi" element={<ServicesPage />} />
+            <Route path="/servizi/comparse" element={<ComparsePage />} />
+            <Route path="/servizi/:slug" element={<ServicePage />} />
             {/* Vecchi link alla pagina progetti */}
             <Route path="/projects/*" element={<Navigate to="/servizi" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -16,11 +16,11 @@ export function FooterNew() {
 
   const footerLinks = {
     services: [
-      { name: 'Management', path: '/servizi#management' },
-      { name: 'Consulenza', path: '/servizi#consulenza' },
-      { name: 'Comparse e frontman', path: '/servizi#comparse' },
-      { name: 'Sviluppo e programmazione', path: '/servizi#sviluppo' },
-      { name: 'Servizi singoli', path: '/servizi#singoli' }
+      { name: 'Management', path: '/servizi/management' },
+      { name: 'Consulenza', path: '/servizi/consulenza' },
+      { name: 'Comparse e frontman', path: '/servizi/comparse' },
+      { name: 'Sviluppo e programmazione', path: '/servizi/sviluppo' },
+      { name: 'Tutti i servizi', path: '/servizi' }
     ],
     company: [
       { name: 'Chi Siamo', path: '/about' },
@@ -185,7 +185,7 @@ export function FooterNew() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Copyright */}
           <div className="text-gray-400 text-sm flex items-center gap-2">
-            <span>© {currentYear} Future Craft. Tutti i diritti riservati.</span>
+            <span>© {currentYear} FutureCraft · P. IVA 04873480612 · Tutti i diritti riservati.</span>
           </div>
 
           {/* Social Links */}
