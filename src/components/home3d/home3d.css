@@ -1,0 +1,63 @@
+/* Home: il vetro, l'aurora e i caratteri del sito, attorno alla scena 3D */
+.bz { --nero: #06070a; --uscita: cubic-bezier(0.23, 1, 0.32, 1); background: var(--nero); }
+.bz-corsa { position: relative; }
+.bz-palco { position: fixed; inset: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
+.bz-palco[data-fine='true'] { position: absolute; inset: auto 0 0 0; }
+.bz-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; }
+.bz-palco[data-stato='pronta'] canvas { opacity: 1; }
+.bz-velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6, 7, 10, 0.86), rgba(6, 7, 10, 0.42) 36%, transparent 54%), linear-gradient(0deg, var(--nero), transparent 16%); }
+
+.bz-testo { position: absolute; left: max(20px, calc(50vw - 640px)); top: 0; bottom: 0; width: min(43vw, 640px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; padding-top: 60px; pointer-events: none; will-change: transform, opacity; }
+.bz-testo > * { pointer-events: auto; }
+.bz .bz-testo h1, .bz .bz-testo h2 { text-align: left; font-weight: 600; line-height: 0.96; letter-spacing: -0.035em; overflow-wrap: anywhere; font-size: clamp(2.5rem, 5vw, 5rem); }
+.bz .bz-testo h1 { overflow-wrap: normal; font-size: clamp(2.6rem, 5.3vw, 5.4rem); }
+.bz-corsivo { display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1; padding: 0.06em 0.06em 0.14em 0; color: transparent; background: linear-gradient(90deg, #a5f3fc, #fff 55%, #99f6e4); -webkit-background-clip: text; background-clip: text; }
+.bz-testo p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.55; color: rgba(255, 255, 255, 0.74); max-width: 36ch; }
+.bz-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.bz-numeri { width: 100%; max-width: 560px; margin-top: 10px; }
+.bz-numeri > div { padding: 16px 20px; }
+.bz-numeri strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.bz-numeri span { font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, 0.68); }
+
+.bz-campo { display: block; width: 100%; max-width: 460px; border-radius: 26px; padding: 16px 22px 14px; transition: box-shadow 0.2s ease; }
+.bz-campo span { display: block; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; }
+.bz-campo input { width: 100%; background: transparent; border: 0; outline: none; color: #fff; font: 600 1.45rem 'Space Grotesk', sans-serif; padding: 6px 0; }
+.bz-campo input::placeholder { color: rgba(255, 255, 255, 0.5); font-weight: 500; }
+.bz-campo:focus-within { box-shadow: 0 0 0 2px #67e8f9, 0 0 50px -8px rgba(103, 232, 249, 0.6); }
+
+/* tappe: si riempiono mentre scorri */
+.bz-tappe { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; border-radius: 999px; padding: 6px; }
+.bz-tappe button { position: relative; padding: 9px 18px 11px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.66); white-space: nowrap; transition: color 0.2s ease; }
+.bz-tappe button::before, .bz-tappe button::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 5px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); }
+.bz-tappe button::after { background: #67e8f9; transform: scaleX(var(--pieno, 0)); transform-origin: left; }
+.bz-tappe button[aria-current] { color: #fff; }
+
+/* risposta al tocco */
+.bz-tocco { transition: transform 0.16s var(--uscita), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.bz-tocco:active { transform: scale(0.97); }
+.bz button:focus-visible, .bz a:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .bz-carta:hover { transform: translateY(-3px); }
+  .bz-carta:active { transform: scale(0.98); }
+  .bz-tappe button:hover { color: #fff; }
+}
+.bz .bz-scelta-on { border-color: rgba(103, 232, 249, 0.75); background: radial-gradient(130% 130% at 15% 0%, rgba(34, 211, 238, 0.32), rgba(34, 211, 238, 0.08) 60%, rgba(91, 61, 245, 0.14)); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4), 0 0 44px -10px rgba(103, 232, 249, 0.55); }
+
+@media (max-aspect-ratio: 1/1) {
+  .bz-velo { background: linear-gradient(0deg, var(--nero) 20%, rgba(6, 7, 10, 0.93) 47%, transparent 60%); }
+  .bz-testo { left: 20px; right: 20px; width: auto; justify-content: flex-end; padding: 0 0 30px; gap: 16px; }
+  .bz .bz-testo h1, .bz .bz-testo h2 { font-size: clamp(2.3rem, 11vw, 4.6rem); }
+  .bz-testo p { max-width: 44ch; }
+  .bz-testo .eyebrow { font-size: 12px !important; padding: 7px 12px; }
+  .bz-azioni { gap: 8px; }
+  .bz-azioni .btn-light, .bz-azioni .btn-glass { padding: 0.85rem 1.1rem; font-size: 15px; white-space: nowrap; }
+  .bz-numeri { margin-top: 2px; }
+  .bz-numeri > div { padding: 11px 12px; }
+  .bz-numeri span { font-size: 12px; }
+  .bz-tappe { display: none; }
+}
+@media (max-width: 1000px), (max-height: 700px) { .bz-tappe { display: none; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 760px) { .bz .bz-testo h1 { font-size: clamp(2.2rem, 8.6vh, 4rem); } .bz-numeri { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bz-tocco, .bz-tocco:active, .bz-carta:hover { transform: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .bz .glass { background: #12161b; -webkit-backdrop-filter: none; backdrop-filter: none; } }

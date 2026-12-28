@@ -17,7 +17,7 @@ const channels = [
 ];
 
 const details = [
-  { icon: MapPin, label: 'Dove lavoriamo', value: 'Campania e tutta Italia, anche da remoto' },
+  { icon: MapPin, label: 'Dove lavoriamo', value: 'Campania, tutta Italia ed estero, anche da remoto' },
   { icon: Clock, label: 'Orari', value: 'Lun–Ven 9:00–18:00 · Sab e Dom su appuntamento' },
   { icon: FileText, label: 'Partita IVA', value: PARTITA_IVA },
 ];

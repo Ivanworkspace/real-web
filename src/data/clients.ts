@@ -13,6 +13,9 @@ export interface Client {
   pad?: number;
 }
 
+/** Clienti seguiti in tutto (i loghi qui sotto sono solo una parte) */
+export const CLIENTI_TOTALI = 100;
+
 const L = (file: string) => `/images/clients/v2/${file}`;
 
 export const clients: Client[] = [

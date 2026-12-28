@@ -171,7 +171,7 @@ export function FooterNew() {
                   <div className="p-2 rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  <span className="text-sm">Italia</span>
+                  <span className="text-sm">Italia ed estero</span>
                 </div>
               </li>
             </ul>

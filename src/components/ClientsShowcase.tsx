@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { clients, Client } from '../data/clients';
+import { clients, Client, CLIENTI_TOTALI } from '../data/clients';
 
 /* Tessera quadrata col logo sul colore del brand */
 function LogoTile({ client, className = '' }: { client: Client; className?: string }) {
@@ -134,7 +134,7 @@ export function ClientsShowcase({
             <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
           </span>
           <span>
-            {clients.length}+ brand che si fidano di noi
+            Oltre {CLIENTI_TOTALI} clienti, in Italia e all’estero
           </span>
         </div>
         <h2 className="text-4xl md:text-6xl font-semibold text-white mb-4">{title}</h2>

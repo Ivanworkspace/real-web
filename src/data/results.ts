@@ -1,7 +1,8 @@
 /**
  * Risultati veri dei clienti, letti dai profili pubblici Instagram e TikTok
- * (dicembre 2026, stessi dati del PDF "FutureCraft_risultati_clienti").
- * Non gonfiare i numeri: ogni scheda ha il link al video.
+ * (28 dicembre 2026): somma di tutti i reel Instagram e dei video TikTok del profilo,
+ * arrotondata per difetto. Facebook non è compreso.
+ * Non gonfiare i numeri: ogni scheda apre il video più visto.
  */
 export interface Result {
   client: string;
@@ -11,7 +12,7 @@ export interface Result {
   label: string;
   /** Riga in più: contesto vero (follower, prima/dopo) */
   note?: string;
-  platform: 'Instagram' | 'TikTok';
+  platform: 'Instagram' | 'TikTok' | 'Instagram + TikTok';
   url: string;
   handle: string;
 }
@@ -23,83 +24,83 @@ export const results: Result[] = [
   {
     client: 'Chéri Lingerie',
     sector: 'Moda · Intimo',
-    value: '3,1 Mln',
-    label: 'visualizzazioni su un solo reel',
-    note: 'Il video più visto che abbiamo prodotto finora',
-    platform: 'Instagram',
+    value: '11,7 Mln',
+    label: 'visualizzazioni complessive',
+    note: 'Un reel da 3,1 milioni e un video TikTok vicino al milione: 964.000',
+    platform: 'Instagram + TikTok',
     url: ig('DaU-ZSfRTfX'),
     handle: 'cheri.lingerie_',
   },
   {
     client: 'Agriturismo Le Vigne',
     sector: 'Agriturismo',
-    value: '495K',
-    label: 'visualizzazioni su TikTok',
-    note: 'Tre video oltre le 250.000 visualizzazioni',
-    platform: 'TikTok',
+    value: '6 Mln',
+    label: 'visualizzazioni complessive',
+    note: 'Il video più visto è a 496.000 su TikTok',
+    platform: 'Instagram + TikTok',
     url: tt('agriturismolevigne', '7544789304883580182'),
     handle: 'agriturismo.levigne',
   },
   {
+    client: 'La Rambla',
+    sector: 'Pizzeria Ristorante',
+    value: '4,3 Mln',
+    label: 'visualizzazioni complessive',
+    note: 'Il reel più visto è a 136.000',
+    platform: 'Instagram + TikTok',
+    url: ig('DcqXhsYtWAE'),
+    handle: 'la.rambla',
+  },
+  {
+    client: 'La Tana del Lupo',
+    sector: 'Pub',
+    value: '3,4 Mln',
+    label: 'visualizzazioni complessive',
+    note: 'Il video più visto è a 233.000 su TikTok',
+    platform: 'Instagram + TikTok',
+    url: tt('latanadellupo__', '7618567361402014998'),
+    handle: 'pub.latanadel.lupo',
+  },
+  {
     client: 'Hey Dey',
     sector: 'Abbigliamento',
-    value: '304K',
-    label: 'visualizzazioni su un reel',
-    note: 'Tre reel tra 243.000 e 304.000',
+    value: '1,9 Mln',
+    label: 'visualizzazioni complessive',
+    note: 'Il reel più visto è a 304.000',
     platform: 'Instagram',
     url: ig('DRue3fFCDoO'),
     handle: 'heydey_stores',
   },
   {
-    client: 'La Tana del Lupo',
-    sector: 'Pub',
-    value: '233K',
-    label: 'visualizzazioni su TikTok',
-    note: 'E 148.000 sullo stesso format su Instagram',
-    platform: 'TikTok',
-    url: tt('latanadellupo__', '7618567361402014998'),
-    handle: 'pub.latanadel.lupo',
-  },
-  {
-    client: 'La Rambla',
-    sector: 'Pizzeria Ristorante',
-    value: '136K',
-    label: 'visualizzazioni su un reel',
-    note: 'Tre reel sopra le 128.000',
-    platform: 'Instagram',
-    url: ig('DcqXhsYtWAE'),
-    handle: 'la.rambla',
+    client: 'Mary Fashion',
+    sector: 'Abbigliamento donna',
+    value: '857K',
+    label: 'visualizzazioni complessive',
+    note: 'Il reel più visto è a 69.000',
+    platform: 'Instagram + TikTok',
+    url: ig('Dgm9KNntUiL'),
+    handle: 'maryfashion_5.99',
   },
   {
     client: 'Mani in Pasta',
     sector: 'Pasticceria',
-    value: '102K',
-    label: 'visualizzazioni su un reel',
-    note: 'Con un profilo di poco più di 300 follower',
+    value: '219K',
+    label: 'visualizzazioni complessive',
+    note: 'Con soli 28 reel, il più visto è a 103.000',
     platform: 'Instagram',
     url: ig('Dd1N9XHsqty'),
     handle: 'maniinpasta.official',
   },
   {
-    client: "L'Oro Verde di Patierno",
-    sector: 'Olio extravergine',
-    value: '18,4K',
-    label: 'visualizzazioni su un reel',
-    note: 'Con un profilo appena aperto, sotto i 100 follower',
+    client: 'Elixir Cocktail Bar',
+    sector: 'Cocktail Bar',
+    value: '197K',
+    label: 'visualizzazioni complessive',
+    note: 'Il reel più visto è a 19.000',
     platform: 'Instagram',
-    url: ig('Df661l6u1LB'),
-    handle: 'oroverdedipatierno',
-  },
-  {
-    client: 'Stile Libero',
-    sector: 'Abbigliamento uomo',
-    value: '×9',
-    label: 'le visualizzazioni, nel reel migliore',
-    note: 'Da 1.100–1.500 a 5.000–13.600 a reel, in pochi giorni',
-    platform: 'Instagram',
-    url: ig('Dgmm3YIHHhw'),
-    handle: 'stileliberofurio',
+    url: ig('DR5LwBUiaUK'),
+    handle: 'elixir_cocktailbar',
   },
 ];
 
-export const resultsNote = 'Visualizzazioni lette dai profili pubblici Instagram e TikTok a dicembre 2026. Ogni numero ha il link al video.';
+export const resultsNote = 'Somma delle visualizzazioni di tutti i video pubblicati sui profili pubblici dei clienti, letta il 28 dicembre 2026 e arrotondata per difetto. Facebook escluso. Ogni scheda apre il video più visto.';

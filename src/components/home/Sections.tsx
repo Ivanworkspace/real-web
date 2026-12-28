@@ -192,9 +192,9 @@ export function Results() {
       <div className="max-w-6xl mx-auto">
         <SectionHead
           eyebrow="Alcuni risultati"
-          title="Numeri veri,"
-          accent="verificabili."
-          subtitle="Un esempio da uno dei nostri ambiti: i contenuti prodotti per i clienti. Niente percentuali inventate, ogni numero ha il link al video."
+          title="Oltre 28 milioni"
+          accent="di visualizzazioni."
+          subtitle="È il totale di alcuni nostri clienti, su Instagram e TikTok. Sono numeri veri, e i social sono solo uno degli ambiti in cui lavoriamo."
         />
 
         <div className="grid lg:grid-cols-3 gap-4">
@@ -212,13 +212,13 @@ export function Results() {
             <Glass strong className="h-full rounded-[32px] p-8 md:p-10 flex flex-col overflow-hidden">
               <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl max-w-none" />
               <div className="flex items-center justify-between text-xs text-white/55">
-                <span className="uppercase tracking-[0.18em]">Record</span>
+                <span className="uppercase tracking-[0.18em]">Il più visto</span>
                 <span className="inline-flex items-center gap-1">
                   {top.platform} <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </div>
               <div className="mt-auto pt-16">
-                <div className="font-display text-6xl md:text-7xl xl:text-8xl font-semibold text-white tracking-tight whitespace-nowrap">{top.value}</div>
+                <div className="font-display text-6xl md:text-7xl lg:!text-5xl xl:!text-7xl font-semibold text-white tracking-tight whitespace-nowrap">{top.value}</div>
                 <div className="mt-2 text-white/70 text-lg">{top.label}</div>
                 <div className="mt-8 pt-6 border-t border-white/10">
                   <div className="text-white font-semibold text-xl">{top.client}</div>
